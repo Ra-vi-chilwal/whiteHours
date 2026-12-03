@@ -1,0 +1,99 @@
+/*
+ * Skeuomorphic engineer's notebook: warm paper, embossed controls, recessed fields.
+ * Every surface colour, bevel and shadow is a token so dark mode is one attribute swap.
+ */
+:root {
+  /* Paper and ink */
+  --paper: #f2ede2; /* page background (under the grain + grid) */
+  --paper-raised: #fbf8f1; /* cards, inputs */
+  --paper-sunk: #e8e2d4; /* code blocks, transcript background, recessed wells */
+  --ink: #1b1a17; /* main text */
+  --ink-soft: #57544d; /* secondary text */
+  --ink-faint: #8e8b83; /* rules, icons, large hint text */
+  --ink-faint-text: #6a675f; /* small hint text, timestamps — AA on paper */
+  --rule: #d8d0bf; /* borders, dividers */
+  --grid: rgb(120 140 170 / 0.09); /* notebook grid on the page */
+
+  /* One accent, used rarely: primary button text, active state, live mic */
+  --accent: #c2410c;
+  --accent-strong: #9a3412;
+  --accent-soft: #fbe6d4;
+
+  /* Score colours (only on scores and field errors) */
+  --good: #2f6b3f;
+  --ok: #8a5f0e;
+  --weak: #a1322b;
+
+  /* ---- Skeuomorphic material ---- */
+  /* Light, tactile buttons: ivory face with a soft vertical sheen */
+  --btn-face-top: #fffefb;
+  --btn-face-bottom: #efe9dc;
+  --btn-face-hover-top: #ffffff;
+  --btn-face-hover-bottom: #f5f0e5;
+  --btn-edge: #cdc3ae; /* outer rim */
+  --btn-edge-dark: #b5a98f; /* bottom rim, gives the button thickness */
+  --btn-ink: #2a2721; /* secondary button text */
+  --btn-primary-ink: #9a3412; /* primary button text: burnt orange on ivory, 7:1 */
+  --btn-primary-glow: rgb(194 65 12 / 0.22);
+
+  --bevel-hi: rgb(255 255 255 / 0.95); /* top highlight */
+  --bevel-lo: rgb(90 70 40 / 0.14); /* bottom inner shade */
+  --emboss-text: 0 1px 0 rgb(255 255 255 / 0.85); /* letterpress text */
+
+  --shadow-raised: 0 1px 0 var(--bevel-hi) inset, 0 -1px 0 var(--bevel-lo) inset, 0 1px 1px rgb(60 45 20 / 0.08),
+    0 2px 4px rgb(60 45 20 / 0.08), 0 8px 18px -10px rgb(60 45 20 / 0.3);
+  --shadow-card: 0 1px 0 var(--bevel-hi) inset, 0 1px 2px rgb(60 45 20 / 0.06), 0 6px 14px -6px rgb(60 45 20 / 0.14),
+    0 22px 40px -28px rgb(60 45 20 / 0.35);
+  --shadow-pressed: inset 0 2px 4px rgb(60 45 20 / 0.2), inset 0 1px 1px rgb(60 45 20 / 0.12), 0 1px 0 var(--bevel-hi);
+  --shadow-well: inset 0 2px 3px rgb(60 45 20 / 0.1), inset 0 0 0 1px rgb(60 45 20 / 0.04), 0 1px 0 var(--bevel-hi);
+  --shadow-popover: 0 1px 0 var(--bevel-hi) inset, 0 12px 32px -12px rgb(40 30 10 / 0.35), 0 2px 6px rgb(40 30 10 / 0.08);
+
+  /* Fonts */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #171614;
+  --paper-raised: #211f1c;
+  --paper-sunk: #12110f;
+  --ink: #edeae2;
+  --ink-soft: #aca89e;
+  --ink-faint: #77736a;
+  --ink-faint-text: #928e84;
+  --rule: #34312b;
+  --grid: rgb(200 210 230 / 0.04);
+  --accent: #f07a3e;
+  --accent-strong: #f49a6a;
+  --accent-soft: #3a2416;
+  --good: #7fb38c;
+  --ok: #d6a54a;
+  --weak: #e58a80;
+
+  /* In the dark, buttons stay the lightest thing on the page, but dimmed so they don't glare */
+  --btn-face-top: #3b3833;
+  --btn-face-bottom: #2b2925;
+  --btn-face-hover-top: #45413b;
+  --btn-face-hover-bottom: #312e2a;
+  --btn-edge: #4a463f;
+  --btn-edge-dark: #0c0b0a;
+  --btn-ink: #f1ede4;
+  --btn-primary-ink: #ffb183;
+  --btn-primary-glow: rgb(240 122 62 / 0.25);
+
+  --bevel-hi: rgb(255 255 255 / 0.08);
+  --bevel-lo: rgb(0 0 0 / 0.35);
+  --emboss-text: 0 -1px 0 rgb(0 0 0 / 0.5);
+
+  --shadow-raised: 0 1px 0 var(--bevel-hi) inset, 0 -1px 0 var(--bevel-lo) inset, 0 1px 2px rgb(0 0 0 / 0.4),
+    0 6px 14px -8px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 0 var(--bevel-hi) inset, 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 36px -24px rgb(0 0 0 / 0.8);
+  --shadow-pressed: inset 0 2px 5px rgb(0 0 0 / 0.55), inset 0 1px 1px rgb(0 0 0 / 0.4), 0 1px 0 var(--bevel-hi);
+  --shadow-well: inset 0 2px 4px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 var(--bevel-hi);
+  --shadow-popover: 0 1px 0 var(--bevel-hi) inset, 0 16px 40px -12px rgb(0 0 0 / 0.75);
+
+  color-scheme: dark;
+}
