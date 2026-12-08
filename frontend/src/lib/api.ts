@@ -2,7 +2,8 @@ import { useAuth } from "../features/auth/useAuth";
 import { refreshSession } from "../features/auth/session";
 import type { ApiErrorBody } from "./types";
 
-export const API_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+// Trailing "/" hata do, warna "https://x.vercel.app/" + "/auth" = "//auth" (404)
+export const API_URL: string = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
 
 /**
