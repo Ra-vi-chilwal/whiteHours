@@ -1,8 +1,8 @@
-.venv
-.env
+/.venv
+/.env
 __pycache__
 .pytest_cache
-tests
-evals
-Dockerfile
-.dockerignore
+/tests
+/evals
+/Dockerfile
+/.dockerignore
