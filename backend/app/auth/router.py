@@ -27,14 +27,21 @@ def _set_refresh_cookie(response: Response, raw_refresh: str) -> None:
         value=raw_refresh,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         max_age=settings.refresh_token_expire_days * 24 * 60 * 60,
         path="/auth",
     )
 
 
 def _clear_refresh_cookie(response: Response) -> None:
-    response.delete_cookie(REFRESH_COOKIE, path="/auth")
+    # Delete bhi same attributes ke saath, warna SameSite=None wala cookie browser se nahi hatta
+    response.delete_cookie(
+        REFRESH_COOKIE,
+        path="/auth",
+        httponly=True,
+        secure=settings.cookie_secure,
+        samesite=settings.cookie_samesite,
+    )
 
 
 def _user_agent(request: Request) -> str | None:

@@ -1,3 +1,6 @@
+from typing import Literal
+
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,7 +14,12 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 30
+
+    # Refresh cookie. Local: lax + secure=false.
+    # Frontend aur backend alag domains pe hon (Vercel + Render): COOKIE_SAMESITE=none + COOKIE_SECURE=true
     cookie_secure: bool = False
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+
     # Frontend origins allowed to call the API with cookies. .env mein JSON list: CORS_ORIGINS=["https://app.example.com"]
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     # Dev convenience: any localhost port (Vite moves to 5174+ when 5173 is busy). Set to "" in production.
@@ -24,6 +32,22 @@ class Settings(BaseSettings):
     llm_mode: str = "auto"
     # Retrieval: is score se kam top hit ho to /ask "refused" bolta hai
     ask_min_score: float = 1.2
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg_driver(cls, url: str) -> str:
+        # Neon/Render "postgres://" ya "postgresql://" URL dete hain; SQLAlchemy ko psycopg driver batana padta hai
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
+
+    @model_validator(mode="after")
+    def _samesite_none_needs_secure(self) -> "Settings":
+        # Browser SameSite=None cookie ko bina Secure ke reject kar deta hai, aur login chupchaap toot jaata hai
+        if self.cookie_samesite == "none" and not self.cookie_secure:
+            raise ValueError("COOKIE_SAMESITE=none needs COOKIE_SECURE=true")
+        return self
 
 
 settings = Settings()
