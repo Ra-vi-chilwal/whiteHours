@@ -1,7 +1,8 @@
-from typing import Literal
+import json
+from typing import Annotated, Literal
 
 from pydantic import field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -20,8 +21,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
-    # Frontend origins allowed to call the API with cookies. .env mein JSON list: CORS_ORIGINS=["https://app.example.com"]
-    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Frontend origins allowed to call the API with cookies. Koi bhi format chalega:
+    # ["https://a.vercel.app"]  ya  https://a.vercel.app,https://b.com  ya  khaali
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     # Dev convenience: any localhost port (Vite moves to 5174+ when 5173 is busy). Set to "" in production.
     cors_origin_regex: str = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
 
@@ -41,6 +43,18 @@ class Settings(BaseSettings):
             if url.startswith(prefix):
                 return "postgresql+psycopg://" + url[len(prefix):]
         return url
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_origins(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            if v.startswith("["):
+                v = json.loads(v)
+            else:
+                v = v.split(",")
+        # Browser origin ke end mein "/" nahi hota; "https://x.vercel.app/" likha ho to match nahi karega
+        return [o.strip().strip('"').rstrip("/") for o in v if o and o.strip()]
 
     @model_validator(mode="after")
     def _samesite_none_needs_secure(self) -> "Settings":
