@@ -10,7 +10,7 @@ import anthropic
 from pydantic import BaseModel, Field
 
 from app.core.config import settings
-from app.core.llm import FALLBACK_BETA, get_client
+from app.core.llm import fallback_params, get_client
 
 log = logging.getLogger(__name__)
 
@@ -68,8 +68,7 @@ def claude_grade(question: str, rubric: list[dict], text: str, level: str) -> tu
         res = client.beta.messages.parse(
             model=settings.claude_model,
             max_tokens=4000,
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
+            **fallback_params(settings.claude_model),
             output_config={"effort": "low"},
             system=GRADER_PROMPT,
             messages=[

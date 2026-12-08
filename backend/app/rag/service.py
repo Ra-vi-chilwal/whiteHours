@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.exceptions import AppError
-from app.core.llm import FALLBACK_BETA, get_client
+from app.core.llm import fallback_params, get_client
 from app.db.session import SessionLocal
 from app.rag.models import AskTrace
 from app.rag.retriever import Hit, best_sentences, get_index
@@ -97,8 +97,7 @@ def _claude_stream(question: str, sources: list[dict]) -> Iterator[str]:
     with client.beta.messages.stream(
         model=settings.claude_model,
         max_tokens=4000,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
+        **fallback_params(settings.claude_model),
         output_config={"effort": "low"},
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": f"Sources:\n\n{numbered}\n\nQuestion: {question}"}],
