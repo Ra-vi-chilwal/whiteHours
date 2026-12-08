@@ -10,7 +10,7 @@ import { useToast } from "../../components/ui/Toast";
 import { api, ApiError } from "../../lib/api";
 import type { AuthResponse } from "../../lib/types";
 import { AuthLayout } from "./AuthLayout";
-import { FormError, MockModeNote, OAuthButtons, PrivacyNote, TextDivider } from "./AuthPieces";
+import { FormError, MockModeNote, PrivacyNote } from "./AuthPieces";
 import { loginSchema, type LoginValues } from "./schemas";
 import { useAuth } from "./useAuth";
 
@@ -58,13 +58,7 @@ export function LoginPage() {
         <h1 className="text-h2">Welcome back</h1>
         <p className="mt-2 text-small text-ink-soft">Sign in to continue your practice.</p>
 
-        <div className="mt-8">
-          <OAuthButtons />
-        </div>
-
-        <TextDivider>or with email</TextDivider>
-
-        <form noValidate onSubmit={onSubmit} className="grid gap-5" aria-busy={login.isPending}>
+        <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-5" aria-busy={login.isPending}>
           <Input label="Email" type="email" autoComplete="email" inputMode="email" error={errors.email?.message} {...register("email")} />
           <PasswordInput
             label="Password"

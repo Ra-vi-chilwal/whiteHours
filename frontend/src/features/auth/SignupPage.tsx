@@ -9,7 +9,7 @@ import { Input, PasswordInput, Select } from "../../components/ui/Field";
 import { api, ApiError } from "../../lib/api";
 import type { AuthResponse } from "../../lib/types";
 import { AuthLayout } from "./AuthLayout";
-import { FormError, MockModeNote, OAuthButtons, PrivacyNote, TextDivider } from "./AuthPieces";
+import { FormError, MockModeNote, PrivacyNote } from "./AuthPieces";
 import { LEVELS, signupSchema, type SignupValues } from "./schemas";
 import { useAuth } from "./useAuth";
 import { TAKEN_EMAIL } from "../../mocks/fixtures/users";
@@ -67,19 +67,13 @@ export function SignupPage() {
         <h1 className="text-h2">Create your account</h1>
         <p className="mt-2 text-small text-ink-soft">Takes a minute. Your first interview takes about 20.</p>
 
-        <div className="mt-8">
-          <OAuthButtons />
-        </div>
-
-        <TextDivider>or with email</TextDivider>
-
         <form
           noValidate
           onSubmit={handleSubmit((values) => {
             setFormError(null);
             signup.mutate(values);
           })}
-          className="grid gap-5"
+          className="mt-8 grid gap-5"
           aria-busy={signup.isPending}
         >
           <Input label="Name" autoComplete="name" error={errors.name?.message} {...register("name")} />
